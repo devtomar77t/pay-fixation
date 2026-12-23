@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Pay ledger</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:6px;text-align:left}.err{color:#b00}</style>
+<h2>{{ emp }}</h2><p><a href="/admin/pay/employee/{{ emp.pk }}/change/">Edit events</a></p>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<table><tr><th>#<th>Date<th>Commission<th>Level / scale<th>Event<th>Pay</tr>
+{% for r in rows %}<tr><td>{{ forloop.counter }}<td>{{ r.date|date:"d-m-Y" }}<td>{{ r.com }}<td>{{ r.level }}<td>{{ r.rule }}<td>{{ r.pay }}</tr>{% endfor %}</table>
